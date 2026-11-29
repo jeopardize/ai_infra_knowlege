@@ -229,13 +229,26 @@ sequenceDiagram
     Impl->>TCP: new()
     TCP->>TCP: install()
   
-    Note over App,B: 阶段二registerLocalMemory：登记本地内存
+    Note over App,B: 阶段二 registerLocalMemory：登记本地内存
     App->>TE: registerLocalMemory
     TE->>Impl: registerLocalMemory()
     Impl->>TCP:registerLocalMemory()
     TCP ->> Metadata:addLocalMemoryBuffer()见代码①
     Metadata->> Metadata:updateLocalSegmentDesc()代码②
-    Metadata->> Metadata: publishSegmentDesc()代码③，会执行HTTPStoragePlugin>.set();                              
+    Metadata->> Metadata: publishSegmentDesc()代码③，会执行HTTPStoragePlugin>.set();  
+ 
+    Note over App,B: 阶段三 openSegment：拉取对端名片并缓存
+    App->>TE: openSegment(Segmentname)
+    TE->>Impl: registerLocalMemory(Segmentname)
+    Impl->>Metadata:getSegmentID(Segmentname)
+    
+    Note over App,B: 阶段四 submitTransfer：热路径只查缓存
+    App->>TE: submitTransfer(batch_id, request_list)
+    TE->>Impl: submitTransfer(batch_id, request_list)
+    Impl->>Impl: prepareSubmit() ❗️也许这个代码很重要
+    Impl->>Impl: enqueuePreparedSubmit()
+    
+                          
 ```
 ```cpp
 //代码①
