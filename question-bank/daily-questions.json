@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "summary": "",
+  "summary": "## 今日题目\n1. **通信｜传输进行中 decode 节点挂了，请求怎么处理？**\n2. **KV cache 大小怎么算？**\n3. **怎么知道一个batch应该塞多少token？**\n4. **多GPU通信时NVSHMEM和NVLink的区别**\n5. **GPU matrix transpose使用shared memory的好处**\n6. **为什么要做PD分离|| 再实际部署中，如何调整prefilll和decode的资源比例（比例设置会受到哪些因素影响）**\n7. **讲一下 FlashAttention 的原理**\n8. **NPU和GPU的本质区别是**\n9. **将Ampere架构的算子适配到Hopper架构的卡上，你会对哪些地方进行升级改造？**\n10. **CP上下文并行的通信量该如何分析计算**\n\n---\n\n## 笔记缺失点总结\n1. **补「推理连续批处理/调度策略」笔记**：现有笔记无 Continuous Batching、batch token 数估算、请求编排相关系统内容，第2、3题完全无对应知识点支撑。\n2. **补「GPU架构演进与硬件特性」笔记**：仅有基础 CUDA、NVLink 笔记，缺 Hopper vs Ampere 架构差异、NPU vs GPU 硬件本质、共享内存算子优化等内容，第5、8、9题无对应依据。\n3. **补「上下文并行（CP）」笔记**：现有推理并行文档仅覆盖5p推理框架，缺 CP 通信量分析、实现逻辑细节，第10题无对应笔记。\n4. **补「推理容错与故障处理」笔记**：无 decode 节点故障、请求重试/转移的服务高可用内容，第1题无对应知识点。",
   "questions": [
     {
       "id": "q-1788674761658-kzt9",
@@ -153,5 +153,6 @@
       "category": "其他",
       "file": "data/other_question.md"
     }
-  ]
+  ],
+  "sentAt": 1795996815716
 }
