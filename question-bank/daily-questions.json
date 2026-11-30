@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "summary": "## 今日题目\n1. **通信｜传输进行中 decode 节点挂了，请求怎么处理？**\n2. **KV cache 大小怎么算？**\n3. **怎么知道一个batch应该塞多少token？**\n4. **多GPU通信时NVSHMEM和NVLink的区别**\n5. **GPU matrix transpose使用shared memory的好处**\n6. **为什么要做PD分离|| 再实际部署中，如何调整prefilll和decode的资源比例（比例设置会受到哪些因素影响）**\n7. **讲一下 FlashAttention 的原理**\n8. **NPU和GPU的本质区别是**\n9. **将Ampere架构的算子适配到Hopper架构的卡上，你会对哪些地方进行升级改造？**\n10. **CP上下文并行的通信量该如何分析计算**\n\n## 笔记缺失点总结\n1. **推理调度与批处理**：缺 Continuous Batching（连续批处理）笔记，对应题目3（batch塞多少token），补 `2 框架/2.1 推理架构/优化方向/请求编排` 方向，新增连续批处理与 token 调度策略笔记。\n2. **GPU 架构与算子优化**：缺 GPU 架构（Ampere/Hopper 差异、shared memory 算子优化）笔记，对应题目5、9，补 `1 底层/1.0 GPU&异构计算/` 方向，新增架构演进与 shared memory 算子优化笔记。\n3. **通信与并行**：缺 NVSHMEM、CP 上下文并行通信量分析笔记，对应题目4、10，补 `1 底层/1.2 集群通信/` 和 `2 框架/2.1 推理架构/推理并行/` 方向，新增 NVSHMEM 原理及CP通信量计算笔记。\n4. **推理核心机制**：缺 PagedAttention、Prefix Caching 笔记，对应题目2、7，补 `1 底层/1.4 KV Cache/` 和 `2 框架/2.1 推理架构/推理引擎/VLLM/` 方向，新增 FlashAttention 与 PagedAttention 原理对比笔记。",
+  "summary": "## 今日题目\n1. **通信｜传输进行中 decode 节点挂了，请求怎么处理？**\n2. **KV cache 大小怎么算？**\n3. **怎么知道一个batch应该塞多少token？**\n4. **多GPU通信时NVSHMEM和NVLink的区别**\n5. **GPU matrix transpose使用shared memory的好处**\n6. **为什么要做PD分离|| 再实际部署中，如何调整prefilll和decode的资源比例（比例设置会受到哪些因素影响）**\n7. **讲一下 FlashAttention 的原理**\n8. **NPU和GPU的本质区别是**\n9. **将Ampere架构的算子适配到Hopper架构的卡上，你会对哪些地方进行升级改造？**\n10. **CP上下文并行的通信量该如何分析计算**\n\n---\n\n## 笔记缺失点总结\n1. **补推理侧连续批处理 & PagedAttention 笔记**：batch 塞多少 token、KV 管理是推理核心，目前 KV Cache 仅 1/3 掌握，Continuous Batching、PagedAttention 完全未覆盖，对应补 `2 框架/2.1 推理架构/优化方向/3 显存不足` 与 VLLM 核心机制笔记。\n2. **补 GPU 硬件架构 & 算子优化笔记**：矩阵转置 shared memory、Ampere→Hopper 适配、FlashAttention 原理都依赖硬件基础，GPU 架构基础、Roofline、Triton 全未覆盖，对应补 `1 底层/1.0 GPU&异构计算` 与 `1 底层/1.1 算子 & kernel` 方向。\n3. **补并行策略（含 CP/训练并行）笔记**：CP 通信量计算、NVSHMEM 属于并行&通信进阶内容，目前训练侧 3 大并行、ZeRO/FSDP 全未覆盖，推理 5P 并行笔记薄弱，对应补 `2 框架/2.1 推理架构/推理并行/5p推理.md` 与训练并行体系笔记。\n4. **补 PD 分离 & 请求编排深度笔记**：PD 分离原因、资源配比调整属于推理调度核心，目前该目录只有基础 pd.md，缺少比例计算、影响因素、调优案例，对应补 `2 框架/2.1 推理架构/优化方向/6 请求编排与配比不当` 方向。",
   "questions": [
     {
       "id": "q-1788674761658-kzt9",
@@ -154,5 +154,5 @@
       "file": "data/other_question.md"
     }
   ],
-  "sentAt": 1795996851366
+  "sentAt": 1795996888649
 }
