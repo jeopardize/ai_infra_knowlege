@@ -24,6 +24,23 @@
       "quote": "nly a small number of long-context requests can therefore remain\nresident in HBM, limiting serving concurrency.",
       "note": "",
       "createdAt": 1796109740387
+    },
+    {
+      "id": "mx4dl4p6-6h8mg4",
+      "page": 4,
+      "rects": [
+        {
+          "x": 0.48447759216931724,
+          "y": 0.6936471850140373,
+          "w": 0.07751105054709266,
+          "h": 0.017872913676567716
+        }
+      ],
+      "color": "#fde047",
+      "kind": "highlight",
+      "quote": "contributes",
+      "note": "",
+      "createdAt": 1796110112778
     }
   ]
 }
