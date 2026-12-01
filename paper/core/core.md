@@ -171,4 +171,110 @@ if __name__ == "__main__":
 > **直译：驻留 ID / 常驻 token 编号**（和你前面 ACH、稀疏注意力、KV offload 同一套论文体系）# resident ids
 > scalar dual-pointer scan 标量双指针扫描算法
 
+模型调用流程
+```text
+GlmMoeDsaDecoderLayer × num_layers (逐层循环)
 
+  DSA indexer ──► topk_indices [bsz, seq, 1, index_topk]  (全局 token id)
+                             │
+                             ▼
+  modeling_glm.py:1494  if enable_offload and not is_prefill:
+                             │
+                             ▼
+  modeling_glm.py:1541  run_avsg_offload(...)
+        │  avsg_offload.py:41  _topk_id = topk_indices + 0   (拷贝，防原地污染)
+        ▼
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │ avsg_offload.py:24  run_avsg_offload                                 │
+  │  :43 is_dsa_shared_group_owner(layer_idx)?                           │
+  │        ├── True(owner 层)                                            │
+  │        │     :44 _process_avsg_match → :82 npu_avsg_match            │
+  │        │     :48/:49 缓存 mapping/count 到 offload_cache             │
+  │        └── False(非 owner)  复用 offload_cache 里的 mapping           │
+  │  :53 _process_avsg_copy (所有层都跑) → :91 npu_avsg_copy             │
+  └──────────────────────────────────────────────────────────────────────┘
+                             │
+  modeling_glm.py:1578  sparse_indices = topk_indices (已被 match 改写为槽位)
+  modeling_glm.py:1639  npu_sparse_flash_attention(
+         query, sparse_indices, key=selection_kv_cache,
+         block_table=selection_kv_block_table, layout_kv='PA_BSND')
+                             │
+                             ▼
+                        注意力输出
+```
+
+
+单算子调用流程
+```text
+┌─ Python ────────────────────────────────────────────────────────────────────┐
+│ torch.ops.custom.npu_avsg_match(**)                                          │
+│    schema: ops_def_registration.cpp:19                                       │
+└───────────────────────────────┬─────────────────────────────────────────────┘
+                                │ PyTorch dispatch (PrivateUse1 = NPU)
+                                ▼
+┌─ C++ torch 扩展 ─────────────────────────────────────────────────────────────┐
+│ npu_avsg_match.cpp:105  TORCH_LIBRARY_IMPL(custom, PrivateUse1)               │
+│   └─► :42  npu_avsg_match_npu(...)                                            │
+│         ├─ :49  construct_avsg_match_output_tensor()   // 建 3 个输出         │
+│         └─ :51  EXEC_NPU_CMD_V1(aclnnAvsgMatch, ...)                          │
+│   ops_common.h:956  宏展开：                                                   │
+│    :958-959  GetOpApiFuncAddr("aclnnAvsgMatchGetWorkspaceSize"/"aclnnAvsgMatch")│
+│    :988      ConvertTypes(...)          // at::Tensor → aclTensor*           │
+│    :989-991  call(GetWorkspaceSize)     // 第 1 段                           │
+│    :992-1000 申请 workspace                                                  │
+│    :1015     OpCommand::RunOpApiV2(#aclnn_api, acl_call)                     │
+│    :1005-1006 acl_call 内 opApiFunc(...)  // 第 2 段：真正下发                │
+└───────────────────────────────┬─────────────────────────────────────────────┘
+                                │ dlsym 动态调用
+                                ▼
+┌─ aclnn API ──────────────────────────────────────────────────────────────────┐
+│ aclnn_avsg_match.cpp:49  aclnnAvsgMatchGetWorkspaceSize(...)                 │
+│   ├─► :82  l0op::AvsgMatch(...)                                               │
+│   └─► :90-95 l0op::ViewCopy ×3          // 内部结果 → 用户输出                │
+│ aclnn_avsg_match.cpp:103 aclnnAvsgMatch(...)                                  │
+│   └─► :107 CommonOpExecutorRun(workspace, size, executor, stream)             │
+└───────────────────────────────┬─────────────────────────────────────────────┘
+                                │ 构图 + 入队
+                                ▼
+┌─ l0op 构图 ──────────────────────────────────────────────────────────────────┐
+│ avsg_match.cpp:57  l0op::AvsgMatch(...)                                       │
+│   ├─ :73-78  WrapViewTensor ×6            // 保留 view/stride                 │
+│   ├─ :103    INFER_SHAPE(AvsgMatch, ...)  // ──► proto 形状推导               │
+│   └─ :118    ADD_TO_LAUNCHER_LIST_AICORE(AvsgMatch, ...) // ──► tiling+kernel │
+└───────────────────────────────┬─────────────────────────────────────────────┘
+              ┌─────────────────┴──────────────────┐
+              ▼                                    ▼
+┌─ host: InferShape ─────────────┐   ┌─ host: Tiling ──────────────────────────┐
+│ avsg_match_proto.cpp:74         │   │ avsg_match_tiling.cpp:333                │
+│   IMPL_OP_INFERSHAPE(AvsgMatch) │   │   Tiling4AvsgMatch → RunTiling           │
+│   :32 InferShape4AvsgMatch      │   │   :269 DoOpTiling  (按 batch 分核)        │
+│   :66 InferDtype4AvsgMatch      │   │   :300 PostTiling  (SaveToBuffer)         │
+└─────────────────────────────────┘   │ :344 IMPL_OP_OPTILING(AvsgMatch)          │
+                                       └──────────────────┬──────────────────────┘
+                                                          │ SetBlockDim / tiling data
+                                                          ▼
+┌─ kernel (AscendC, AIV only) ─────────────────────────────────────────────────┐
+│ op_kernel/avsg_match.cpp:18  extern "C" __global__ __aicore__ avsg_match(...)  │
+│   ├─ :25 if (g_coreType == AIC) return;                                        │
+│   ├─ :30 GET_TILING_DATA(tilingData, tiling)                                   │
+│   └─ :32 AvsgMatchSplitBsReuseVec op; :36 op.Process()                         │
+│            ▼  avsg_match_split_bs_reuse_vec.h                                 │
+│        :136 Process → :942 StageOne                                           │
+│            ├─ :339 CopyInBlockStatus          (MTE2)                           │
+│            ├─ :656 DecrementRecordCounters    (PIPE_V)                         │
+│            ├─ :603 RefreshMatchStatus         (命中刷新)                        │
+│            ├─ :631 ProbeHashTable             (双哈希探测)                      │
+│            ├─ :572 ProcessMissMaskAndUpdateMatchTopkId (判 hit/miss)           │
+│            ├─ :774 CalEmptyIdx                (池满淘汰找空槽)                  │
+│            ├─ :872 ProcessMisMatchTopkId      (更新哈希表 + 算 mapping)         │
+│            └─ :1039-1083 CopyOut*             (MTE3 写回)                       │
+└───────────────────────────────┬─────────────────────────────────────────────┘
+                                ▼
+┌─ 硬件指令 ───────────────────────────────────────────────────────────────────┐
+│ PIPE_V:  ShiftLeft/Right · And/Or/Not · Duplicate · Muls/Adds/Sub/Add ·        │
+│          Maxs/Mins · Compare/CompareScalar · Select · Gather/GatherMask ·      │
+│          Scatter · CreateVecIndex · ArithProgression                          │
+│ DMA  :  DataCopyPad (MTE2: GM→UB, MTE3: UB→GM)                                │
+│ 同步 :  SetFlag/WaitFlag (V_MTE2/MTE2_V/V_MTE3/MTE3_V/V_S/S_V) · PipeBarrier   │
+└───────────────────────────────────────────────────────────────────────────────┘
+```
