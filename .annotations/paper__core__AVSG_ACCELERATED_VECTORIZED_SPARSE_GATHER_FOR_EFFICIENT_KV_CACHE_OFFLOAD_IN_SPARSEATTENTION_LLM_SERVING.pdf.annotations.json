@@ -24,6 +24,23 @@
       "quote": "nly a small number of long-context requests can therefore remain\nresident in HBM, limiting serving concurrency.",
       "note": "",
       "createdAt": 1796109740387
+    },
+    {
+      "id": "mx4dkwoy-3wceb3",
+      "page": 4,
+      "rects": [
+        {
+          "x": 0.39391983012929493,
+          "y": 0.6936471850140373,
+          "w": 0.33419851277882945,
+          "h": 0.01805308762534663
+        }
+      ],
+      "color": "#fde047",
+      "kind": "highlight",
+      "quote": "Each request contributes Nq = Nmtp + 1 tokens",
+      "note": "",
+      "createdAt": 1796110102402
     }
   ]
 }
