@@ -10,5 +10,11 @@
     "content": "pdf无法插入键盘键入文字，高亮后添加的批注无法保存",
     "createdAt": 1796110199418,
     "status": "open"
+  },
+  {
+    "id": "fb_1796113032343_be25ek",
+    "content": "markdown中不同级别的大纲可以收起展示",
+    "createdAt": 1796113032343,
+    "status": "open"
   }
 ]
