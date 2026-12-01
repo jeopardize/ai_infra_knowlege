@@ -58,6 +58,35 @@
       "quote": "Each request contributes Nq = Nmtp + 1 tokens.",
       "note": "",
       "createdAt": 1796110119475
+    },
+    {
+      "id": "mx4dr2et-wbwtqn",
+      "page": 4,
+      "rects": [
+        {
+          "x": 0.7570705959540948,
+          "y": 0.7074392490119253,
+          "w": 0.06632000469531442,
+          "h": 0.017872882005984348
+        },
+        {
+          "x": 0.17646922847655735,
+          "y": 0.7212402757849063,
+          "w": 0.6470681007485944,
+          "h": 0.017872913676567737
+        },
+        {
+          "x": 0.17646922847655735,
+          "y": 0.7351404314838282,
+          "w": 0.21862147929290926,
+          "h": 0.017872913676567716
+        }
+      ],
+      "color": "#fde047",
+      "kind": "highlight",
+      "quote": "Each table\nretains KV address fetched on previous steps until its life records expire (§3.5), allowing repeated\nselections to reuse cached entrie",
+      "note": "",
+      "createdAt": 1796110389749
     }
   ]
 }
