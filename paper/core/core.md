@@ -171,6 +171,7 @@ if __name__ == "__main__":
 > **直译：驻留 ID / 常驻 token 编号**（和你前面 ACH、稀疏注意力、KV offload 同一套论文体系）# resident ids
 > scalar dual-pointer scan 标量双指针扫描算法
 
+## 流程图
 模型调用流程
 ```text
 GlmMoeDsaDecoderLayer × num_layers (逐层循环)
@@ -207,18 +208,18 @@ GlmMoeDsaDecoderLayer × num_layers (逐层循环)
 单算子调用流程
 ```text
 ┌─ Python ────────────────────────────────────────────────────────────────────┐
-│ torch.ops.custom.npu_avsg_match(**)                                          │
-│    schema: ops_def_registration.cpp:19                                       │
+│ torch.ops.custom.npu_avsg_match(**)                                         │
+│    schema: ops_def_registration.cpp:19 # 在pytorch custom中成功申明这个算子  │                           
 └───────────────────────────────┬─────────────────────────────────────────────┘
                                 │ PyTorch dispatch (PrivateUse1 = NPU)
                                 ▼
 ┌─ C++ torch 扩展 ─────────────────────────────────────────────────────────────┐
 │ npu_avsg_match.cpp:105  TORCH_LIBRARY_IMPL(custom, PrivateUse1)               │
 │   └─► :42  npu_avsg_match_npu(...)                                            │
-│         ├─ :49  construct_avsg_match_output_tensor()   // 建 3 个输出         │
-│         └─ :51  EXEC_NPU_CMD_V1(aclnnAvsgMatch, ...)                          │
-│   ops_common.h:956  宏展开：                                                   │
-│    :958-959  GetOpApiFuncAddr("aclnnAvsgMatchGetWorkspaceSize"/"aclnnAvsgMatch")│
+│         ├─ :49  construct_avsg_match_output_tensor()   // 创建3个空Tensor      │
+│         └─ :51  EXEC_NPU_CMD_V1(aclnnAvsgMatch, ...)  ---进入宏                │
+│   ops_common.h:956  宏展开：完成一次算子下发                                    │
+│    :958-959 GetOpApiFuncAddr("aclnnAvsgMatchGetWorkspaceSize"/"aclnnAvsgMatch")│
 │    :988      ConvertTypes(...)          // at::Tensor → aclTensor*           │
 │    :989-991  call(GetWorkspaceSize)     // 第 1 段                           │
 │    :992-1000 申请 workspace                                                  │
@@ -228,28 +229,29 @@ GlmMoeDsaDecoderLayer × num_layers (逐层循环)
                                 │ dlsym 动态调用
                                 ▼
 ┌─ aclnn API ──────────────────────────────────────────────────────────────────┐
-│ aclnn_avsg_match.cpp:49  aclnnAvsgMatchGetWorkspaceSize(...)                 │
-│   ├─► :82  l0op::AvsgMatch(...)                                               │
-│   └─► :90-95 l0op::ViewCopy ×3          // 内部结果 → 用户输出                │
-│ aclnn_avsg_match.cpp:103 aclnnAvsgMatch(...)                                  │
-│   └─► :107 CommonOpExecutorRun(workspace, size, executor, stream)             │
+│ aclnn_avsg_match.cpp:49  aclnnAvsgMatchGetWorkspaceSize(...)  # 只构图，不计算│
+│   ├─► :82  l0op::AvsgMatch(...)   //把算子"搭"进执行器                        │
+│   └─► :90-95 l0op::ViewCopy ×3      // 把内部临时输出拷到调用方给的输出 tensor │
+│ aclnn_avsg_match.cpp:103 aclnnAvsgMatch(...)                                 │
+│   └─► :107 CommonOpExecutorRun(workspace, size, executor, stream)            │
 └───────────────────────────────┬─────────────────────────────────────────────┘
                                 │ 构图 + 入队
                                 ▼
 ┌─ l0op 构图 ──────────────────────────────────────────────────────────────────┐
-│ avsg_match.cpp:57  l0op::AvsgMatch(...)                                       │
+│ avsg_match.cpp:57  l0op::AvsgMatch(...)   l0op 层把算子"画进图               │
 │   ├─ :73-78  WrapViewTensor ×6            // 保留 view/stride                 │
 │   ├─ :103    INFER_SHAPE(AvsgMatch, ...)  // ──► proto 形状推导               │
-│   └─ :118    ADD_TO_LAUNCHER_LIST_AICORE(AvsgMatch, ...) // ──► tiling+kernel │
+│   └─ :118    ADD_TO_LAUNCHER_LIST_AICORE(AvsgMatch, ...) // ──►              │
+│          把算子加入 AICore 启动队列，并触发 tiling                            │
 └───────────────────────────────┬─────────────────────────────────────────────┘
               ┌─────────────────┴──────────────────┐
               ▼                                    ▼
 ┌─ host: InferShape ─────────────┐   ┌─ host: Tiling ──────────────────────────┐
-│ avsg_match_proto.cpp:74         │   │ avsg_match_tiling.cpp:333                │
+│ avsg_match_proto.cpp:74         │   │ avsg_match_tiling.cpp:333 得到切分数据和核数│
 │   IMPL_OP_INFERSHAPE(AvsgMatch) │   │   Tiling4AvsgMatch → RunTiling           │
 │   :32 InferShape4AvsgMatch      │   │   :269 DoOpTiling  (按 batch 分核)        │
 │   :66 InferDtype4AvsgMatch      │   │   :300 PostTiling  (SaveToBuffer)         │
-└─────────────────────────────────┘   │ :344 IMPL_OP_OPTILING(AvsgMatch)          │
+└─────────────────────────────────┘   │ :344 IMPL_OP_OPTILING(AvsgMatch)         │
                                        └──────────────────┬──────────────────────┘
                                                           │ SetBlockDim / tiling data
                                                           ▼
