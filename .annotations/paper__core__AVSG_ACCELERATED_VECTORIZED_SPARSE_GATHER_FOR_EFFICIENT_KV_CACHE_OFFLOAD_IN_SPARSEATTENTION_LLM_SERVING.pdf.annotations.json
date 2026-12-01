@@ -87,6 +87,23 @@
       "quote": "Each table\nretains KV address fetched on previous steps until its life records expire (§3.5), allowing repeated\nselections to reuse cached entrie",
       "note": "",
       "createdAt": 1796110389749
+    },
+    {
+      "id": "mx4dx5va-1whqep",
+      "page": 5,
+      "rects": [
+        {
+          "x": 0.3293540106411826,
+          "y": 0.6944399155510229,
+          "w": 0.4925350402593703,
+          "h": 0.018476491654389582
+        }
+      ],
+      "color": "#fde047",
+      "kind": "highlight",
+      "quote": "Mapping index xi to slot oi requires checking whether qhi can be overwritten",
+      "note": "",
+      "createdAt": 1796110674166
     }
   ]
 }
