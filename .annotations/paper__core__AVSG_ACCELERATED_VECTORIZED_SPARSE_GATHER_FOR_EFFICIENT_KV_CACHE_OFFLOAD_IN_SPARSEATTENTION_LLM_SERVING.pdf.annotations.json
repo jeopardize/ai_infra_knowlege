@@ -104,6 +104,29 @@
       "quote": "Mapping index xi to slot oi requires checking whether qhi can be overwritten",
       "note": "",
       "createdAt": 1796110674166
+    },
+    {
+      "id": "mx4f2dk2-20a13f",
+      "page": 1,
+      "rects": [
+        {
+          "x": 0.5475710436811789,
+          "y": 0.6374520103567874,
+          "w": 0.21734682602319,
+          "h": 0.017872913676567716
+        },
+        {
+          "x": 0.2350630309894031,
+          "y": 0.6527574848514849,
+          "w": 0.4216304643279061,
+          "h": 0.013152444896193716
+        }
+      ],
+      "color": "#fde047",
+      "kind": "highlight",
+      "quote": "The code of AVSG is released at\nhttps://gitcode.com/cann/cann-recipes-infer",
+      "note": "",
+      "createdAt": 1796112597026
     }
   ]
 }
