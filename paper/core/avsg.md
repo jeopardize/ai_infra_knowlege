@@ -5,7 +5,10 @@ FOR EFFICIENT KV CACHE OFFLOAD IN SPARSEATTENTION LLM SERVING
 
 > each request contributes Nq = Nmtp + 1 tokens.：每一轮生成请求，需要校验的 token 总数 = MTP 预猜 token 数 + 主模型原生预测的 1 个 token
 
-AVSG 是一种专为卸载 DSA 推理设计的==后处理 Gather 算子==，旨在保留原始 Token 选择的前提下，通过以下三种机制最小化 KV 传输延迟：
+AVSG 是一种专为卸载 DSA 推理设计的==后处理 Gather 算子==，旨在保留原始 Token 选择的前提下
+核心优化，可以通过下面一张图说明，
+
+主要通过以下三种机制最小化 KV 传输延迟：
 1. **向量化哈希匹配（Vectorized Hash Matching via Open Addressing）**：
 替代传统的标量双指针匹配，AVSG 使用基于开放寻址法（Open Addressing）的向量化哈希探针。通过将选定的 Token 索引 $x$ 映射至 HBM 缓冲区槽位 $o$，并在每个 AICore 上使用 SIMD 指令并行处理匹配请求。该算法的时间复杂度为 $O(1)$，且延迟随缓冲区大小 $S$ 和选择数量 $K$ 的增加呈亚线性增长，在 $S=K=2048$ 时，比标量匹配快 2.80 倍。
 2. **均衡的多核 H2D 传输（Evenly Partitioned Multi-Core H2D Transfer）**：
