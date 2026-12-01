@@ -16,3 +16,8 @@ AVSG 是一种专为卸载 DSA 推理设计的==后处理 Gather 算子==，旨�
 3. **基于生命周期的缓存管理与 MTP 共享（Lifetime-based Buffer Management）**：
 每个槽位配备了一个 8 位的生命周期（Lifetime）计数器，通过 HIT 事件进行刷新（重置为 $L$），并通过步进衰减实现类似 LRU 的置换策略。此外，AVSG 支持多 Token 预测（MTP）迭代中的共享缓冲区重用，确保后续 Token 可以复用先前步骤预留的槽位，从而减少冗余传输。
 
+>resident ids
+> **直译：驻留 ID / 常驻 token 编号**（和你前面 ACH、稀疏注意力、KV offload 同一套论文体系）# resident ids
+> scalar dual-pointer scan 标量双指针扫描算法
+
+
