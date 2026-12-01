@@ -16,5 +16,11 @@
     "content": "markdown中不同级别的大纲可以收起展示",
     "createdAt": 1796113032343,
     "status": "open"
+  },
+  {
+    "id": "fb_1796113249541_m9od1i",
+    "content": "pdf那里是否可以支持手写批注，支持通过ipad在网页端书写来进行批注",
+    "createdAt": 1796113249541,
+    "status": "open"
   }
 ]
