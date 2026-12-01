@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "source": "paper/core/AVSG_ACCELERATED_VECTORIZED_SPARSE_GATHER_FOR_EFFICIENT_KV_CACHE_OFFLOAD_IN_SPARSEATTENTION_LLM_SERVING.pdf",
+  "annotations": [
+    {
+      "id": "mx4dd5cz-sue785",
+      "page": 1,
+      "rects": [
+        {
+          "x": 0.3861596821819412,
+          "y": 0.8297320375568846,
+          "w": 0.4373712281629905,
+          "h": 0.01810573083665625
+        },
+        {
+          "x": 0.17646536147987252,
+          "y": 0.8435259671784007,
+          "w": 0.31695267836100544,
+          "h": 0.01810573083665625
+        }
+      ],
+      "color": "#fde047",
+      "kind": "highlight",
+      "quote": "nly a small number of long-context requests can therefore remain\nresident in HBM, limiting serving concurrency.",
+      "note": "",
+      "createdAt": 1796109740387
+    }
+  ]
+}
