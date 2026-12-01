@@ -39,7 +39,7 @@
       "color": "#fde047",
       "kind": "highlight",
       "quote": "contributes",
-      "note": "",
+      "note": "每一轮生成请求，需要校验的 token 总数 = MTP 预猜 token 数 + 主模型原生预测的 1 个 token",
       "createdAt": 1796110112778
     },
     {
