@@ -41,6 +41,23 @@
       "quote": "contributes",
       "note": "",
       "createdAt": 1796110112778
+    },
+    {
+      "id": "mx4dl9v7-vvp7m5",
+      "page": 4,
+      "rects": [
+        {
+          "x": 0.39391983012929493,
+          "y": 0.6936471850140373,
+          "w": 0.3384231481624173,
+          "h": 0.01805308762534663
+        }
+      ],
+      "color": "#fde047",
+      "kind": "highlight",
+      "quote": "Each request contributes Nq = Nmtp + 1 tokens.",
+      "note": "",
+      "createdAt": 1796110119475
     }
   ]
 }
