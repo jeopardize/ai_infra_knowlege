@@ -1,23 +1,5 @@
 [
   {
-    "id": "fb_1795340372594_v6jk5v",
-    "content": "%%r:所以，降低 kv cache 显存占用有以下几个解决方案：\n1. 降低kv cache自身显存占用 —— kv cache量化、分布式kv cache存储、MQA/GQA等结构层面减少KV头数；\n2. 优化系统管理方案，更高效地利用有限显存 —— PagedAttention减少碎片、KV Eviction驱逐不重要token、Prefix Caching复用相同前缀；\n3. 减少需要缓存的token总量 —— 滑动窗口注意力只保留近期token、投机解码减少decode步数。%%  显示无法是红色的字体，而且点击红笔功能时候，markdown编辑区域，文字会向上偏移，我正在编辑地方会从视野内消失",
-    "createdAt": 1795340372594,
-    "status": "open"
-  },
-  {
-    "id": "fb_1796110199418_ex6y0s",
-    "content": "pdf无法插入键盘键入文字，高亮后添加的批注无法保存",
-    "createdAt": 1796110199418,
-    "status": "open"
-  },
-  {
-    "id": "fb_1796113032343_be25ek",
-    "content": "markdown中不同级别的大纲可以收起展示",
-    "createdAt": 1796113032343,
-    "status": "open"
-  },
-  {
     "id": "fb_1796113249541_m9od1i",
     "content": "pdf那里是否可以支持手写批注，支持通过ipad在网页端书写来进行批注",
     "createdAt": 1796113249541,
@@ -27,12 +9,6 @@
     "id": "fb_1796113428189_nryrqr",
     "content": "pdf展示支持搜索功能，以及画词翻译",
     "createdAt": 1796113428189,
-    "status": "open"
-  },
-  {
-    "id": "fb_1796113986614_txjq25",
-    "content": "文档分屏状态下左右拖拽会造成卡死，并且无法正常分屏显示",
-    "createdAt": 1796113986614,
     "status": "open"
   }
 ]
