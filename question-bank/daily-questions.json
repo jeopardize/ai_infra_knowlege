@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "summary": "",
+  "summary": "## 今日题目\n1. **通信｜传输进行中 decode 节点挂了，请求怎么处理？**\n2. **KV cache 大小怎么算？**\n3. **为什么要做PD分离|| 再实际部署中，如何调整prefilll和decode的资源比例（比例设置会受到哪些因素影响）**\n4. **通信｜EP（专家并行）的 AllToAll 和 TP 的 AllReduce，通信量和频率差多少？对网络要求的区别？**\n5. **Prefix caching 和 KV cache 有什么区别？**\n6. **4机32卡H200训练从FSDP换成HSDP，通信时间会减少多少**\n7. **如果推理时出现 OOM，你会怎么排查**\n8. **GPU matrix transpose使用shared memory的好处**\n9. **什么 RMSNorm 在大模型里比 LayerNorm 更常见**\n10. **为什么要做dynamic 调度 \\\\\n固定batchsizze的问题在哪里\\\\\nmax token/token budget 怎么确定\\\\\ndynamic batch 和 packing 是什么关系？只做Dynamic Batch，不做packing行不行;\\\\\n只用token数作为Dynamic Batch的预算，真的能做到阉割计算负载均衡么？\\\\\npadding为什么会造成算力浪费\\\\\n负载均衡到底均衡什么\\\\**\n\n## 笔记缺失点总结\n1. **训练并行体系严重缺失**：数据并行、张量并行、流水线并行、FSDP/HSDP、ZeRO 均无对应笔记，需补「训练框架/训练并行」方向，覆盖 3P 并行原理及 FSDP→HSDP 通信量推导。\n2. **推理调度与批处理薄弱**：Continuous Batching、Dynamic Batch、Packing、负载均衡笔记零散，需补「推理架构/优化方向/请求编排与负载均衡」方向，梳理 dynamic batch 核心机制与算力浪费根因。\n3. **KV Cache 相关知识点不全**：Prefix Caching、KV Cache 容量计算、推理 OOM 关联排查不成体系，需补「底层/KV Cache」与「推理架构/显存优化」方向，补充 prefix caching 对比及 OOM 排查流程。\n4. **集合通信与算子细节不足**：EP AllToAll vs TP AllReduce 通信量对比、GPU shared memory 算子优化笔记缺失，需补「集群通信/NCCL 集合通信」与「算子&kernel/CUDA 算子优化」方向。",
   "questions": [
     {
       "id": "q-1788674761658-kzt9",
@@ -155,5 +155,6 @@
       "category": "6 请求编排与配比不当",
       "file": "2 框架/2.1 推理架构/优化方向/6 请求编排与配比不当/question.md"
     }
-  ]
+  ],
+  "sentAt": 1796342420163
 }
