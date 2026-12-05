@@ -14,12 +14,21 @@ CUDA 是算子的底层实现工具：算子是一个逻辑计算功能；CUDA �
 ## SM & warp
 > warp详细讲解文档： https://www.cnblogs.com/1024incn/p/4541313.html
 
+![sm_warp](images/sm_warp.png)
 
-核函数：触发一次，会有n个线程进入进行运行，一个sm最多可以开启2048个线程
-
-i
-
-
+书写算子本质上是在写核函数，触发一次，会有n个线程进入进行运行：
+1. 核函数 = 很多线程 会同时 跑同一个函数，add(block_num, block_thread), 调用需要说明线程个数（block_thread <= 2048)，block个数
+> - block对应的就是一个sm，内部线程使用同一个共享内存L1，线程之间会互相等待，但是不同块之间的线程不会等待；
+2. 线程编号：$i = 快号 * 每块线程数 + 块内编号$
+> - 最后一块通常线程跑不满，所以需要加判断他位于数组内，才会执行
+3. 32 个一组：warp，warp内的线程走同一条路，读相邻的地址
+4. 
+```cpp
+int i = blockIdx.x * blockDim.x + threadIdx.x;
+if (i<n){ 
+c[i] = a[i] + b[i]
+}
+```
 
 
 
@@ -27,11 +36,11 @@ i
 
 ## HBM/cache
 
-## 
 
 
 
-# CUDA
+# 算子题目
+## Reduce 求和
 
 # 性能优化
 
