@@ -8,11 +8,18 @@ CUDA：是 NVIDIA 推出的并行计算平台+编程模型，提供 GPU 的底�
 CUDA 是算子的底层实现工具：算子是一个逻辑计算功能；CUDA 是把这个算子逻辑映射到 GPU 硬件上运行的手段。
 举例：PyTorch 的 torch.nn.Conv2d 卷积算子，底层可以调用 CUDA 编写的卷积 kernel，在 GPU 上跑；如果不用 CUDA，算子只能在 CPU 上串行执行。
 
+
+
+
 ## SM & warp
+> warp详细讲解文档： https://www.cnblogs.com/1024incn/p/4541313.html
 
 
+核函数：触发一次，会有n个线程进入进行运行，一个sm最多可以开启2048个线程
 
-warp详细讲解文档： https://www.cnblogs.com/1024incn/p/4541313.html
+i
+
+
 
 
 
