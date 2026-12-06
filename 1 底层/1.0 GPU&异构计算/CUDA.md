@@ -14,7 +14,7 @@ CUDA 是算子的底层实现工具：算子是一个逻辑计算功能；CUDA �
 ## SM & warp
 > warp详细讲解文档： https://www.cnblogs.com/1024incn/p/4541313.html
 
-![sm_warp](images/sm_warp.png)
+0
 
 书写算子本质上是在写核函数，触发一次，会有n个线程进入进行运行：
 1. 核函数 = 很多线程 会同时 跑同一个函数，add(block_num, block_thread), 调用需要说明线程个数（block_thread <= 2048)，block个数
