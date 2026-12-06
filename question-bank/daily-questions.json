@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "summary": "",
+  "summary": "## 今日题目\n1. **KV cache 大小怎么算？**\n2. **通信｜传输进行中 decode 节点挂了，请求怎么处理？**\n3. **通信｜EP（专家并行）的 AllToAll 和 TP 的 AllReduce，通信量和频率差多少？对网络要求的区别？**\n4. **多GPU通信时NVSHMEM和NVLink的区别**\n5. **Prefix caching 和 KV cache 有什么区别？**\n6. **通信｜同节点 PD 能否用 NVLink？K8s 下为什么不行？**\n7. **什么 RMSNorm 在大模型里比 LayerNorm 更常见**\n8. **4机32卡H200训练从FSDP换成HSDP，通信时间会减少多少**\n9. **MTP是否属于并行预测Token\\ \n如何在保持自回归生成情况下提升效率**\n10. **在小数据量场景使用NVSHMEM，每个GPU直接读取其他GPU的数据，在本地reduce，相比ring all-reduce的好处**\n\n## 笔记缺失点总结\n1. **训练并行体系笔记完全空白**：补「训练并行/数据并行+FSDP+HSDP」方向，覆盖FSDP与HSDP通信量对比、混合并行策略计算等（今日第8题直接命中）。\n2. **推理并行与集合通信对应关系薄弱**：补「集群通信/EP-TP通信模式对比」方向，明确AllToAll与AllReduce的通信量、频率及网络要求差异（今日第3题命中）。\n3. **Prefix Caching无独立笔记**：补「KV Cache/Prefix Caching」方向，区分其与通用KV Cache的适用场景、实现逻辑（今日第5题命中）。\n4. **NVSHMEM知识点缺失**：补「集群通信/NVSHMEM」方向，梳理其与NVLink、NCCL all-reduce的区别及小数据量场景优势（今日第4、10题命中）。",
   "questions": [
     {
       "id": "kb-kv-basic",
@@ -155,5 +155,6 @@
       "category": "1.2 集群通信",
       "file": "1 底层/1.2 集群通信/question.md"
     }
-  ]
+  ],
+  "sentAt": 1796515215328
 }
