@@ -7,5 +7,9 @@
 
 
 ## HBM
-晟腾的缓存hbm 需要 程序员
+晟腾的缓存hbm 需要 程序员自行管理,需要在代码中显示说明
+![Ascend_HBM](images/Ascend_HBM.png)
 
+MTE，专门的搬运部件，一次可以实现搬运和计算重叠起来
+
+## cube 和 vector 核的对齐
