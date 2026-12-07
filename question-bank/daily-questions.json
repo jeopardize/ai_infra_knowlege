@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "summary": "",
+  "summary": "## 今日题目\n1. **VLLM中KV Cache过期策略是什么**\n2. **通信｜GPUDirect RDMA 的原理和限制条件是什么？**\n3. **通信｜为什么 NCCL 不适合做 KV 传输？至少说三点。**\n4. **通信｜控制面和数据面为什么必须分离？**\n5. **大模型推理时，“KV 缓存（KV Cache）”是降低计算量、提升响应速度的核心机制。请解释 KV 缓存的存储原理，以及在长序列对话场景（如上下文长度超 4k）中，如何优化 KV 缓存的存储结构以减少内存占用？**\n6. **CUDA Graph 和 TP 同时开启卡死的问题，如何解决**\n7. **如果业务混合了长短 prompt，你会设计怎样的策略来动态决定是否走 PD 分离，而不是一刀切？**\n8. **讲一下 FlashAttention 的原理**\n9. **为什么要做dynamic 调度 \\\\\n固定batchsizze的问题在哪里\\\\\nmax token/token budget 怎么确定\\\\\ndynamic batch 和 packing 是什么关系？只做Dynamic Batch，不做packing行不行;\\\\\n只用token数作为Dynamic Batch的预算，真的能做到阉割计算负载均衡么？\\\\\npadding为什么会造成算力浪费\\\\\n负载均衡到底均衡什么\\\\**\n10. **量化（Quantization）是 AI 模型推理加速的关键技术，常见有 INT8、FP16、FP8 等精度。请说明模型量化过程中“校准（Calibration）”步骤的核心作用，以及在量化后出现精度下降时，可采取哪些技术手段（如混合精度、量化感知训练）进行优化？**\n\n## 笔记缺失点总结\n1. **推理核心基础缺口大**：KV Cache仅掌握1/3，PagedAttention、Prefix Caching完全未覆盖，补「1 底层/1.4 KV Cache」+「VLLM/KV Cache管理」笔记，重点补充过期策略、长序列存储优化、页式管理细节。\n2. **动态调度与负载均衡无体系化笔记**：Continuous Batching、dynamic batch与packing关系、负载均衡原理均未覆盖，补「优化方向/5 并行负载不均/负载均衡.md」+「优化方向/6 请求编排与配比不当/pd.md」，补充动态调度策略、padding浪费本质、token预算设计。\n3. **通信与量化应用层笔记薄弱**：GPUDirect RDMA、NCCL适用边界、量化校准与精度优化无对应整理，补「1 底层/1.2 集群通信/others.md」（新增RDMA章节）+「paper/Quantization/Quantization.md」，补充通信场景选型、量化校准方法。\n4. **推理引擎问题排查类笔记不足**：CUDA Graph与TP兼容问题、PD分离动态策略无落地案例，补「VLLM/question.md」+「pd.md」，新增典型故障排查与业务混合场景策略设计。",
   "questions": [
     {
       "id": "q-1781537383942-i2pf",
@@ -153,5 +153,6 @@
       "category": "其他",
       "file": "data/other_question.md"
     }
-  ]
+  ],
+  "sentAt": 1796601619777
 }
