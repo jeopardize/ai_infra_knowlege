@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "summary": "",
+  "summary": "## 笔记缺失点总结\n\n（LLM 调用失败，仅列出薄弱主题）\n- 数据并行 (Data Parallelism)（training）: 共2项，已掌握0，学习中0，未掌握0，未覆盖2\n- 张量并行 (Tensor Parallelism)（training）: 共2项，已掌握0，学习中0，未掌握0，未覆盖2\n- 流水线并行 (Pipeline Parallelism)（training）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- ZeRO 与 FSDP（training）: 共2项，已掌握0，学习中0，未掌握0，未覆盖2\n- 混合精度训练（training）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- 梯度累积 & 激活重算 (Gradient Accumulation & Activation Checkpointing)（training）: 共2项，已掌握0，学习中0，未掌握0，未覆盖2\n- NCCL 与集合通信（training）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- KV Cache（inference）: 共3项，已掌握0，学习中0，未掌握1，未覆盖2\n- Continuous Batching（连续批处理）（inference）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- PagedAttention (vLLM)（inference）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- 推理量化 (Quantization)（inference）: 共2项，已掌握0，学习中0，未掌握0，未覆盖2\n- Speculative Decoding（投机解码）（inference）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- Prefix Caching（inference）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- GPU 架构基础（hardware）: 共2项，已掌握0，学习中0，未掌握0，未覆盖2\n- Roofline 性能分析（hardware）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- Triton 入门（hardware）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- K8s 与 GPU 调度（system）: 共2项，已掌握0，学习中0，未掌握0，未覆盖2\n- 模型服务化（system）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1\n- GPU 监控与可观测性（system）: 共1项，已掌握0，学习中0，未掌握0，未覆盖1",
   "questions": [
     {
       "id": "kb-kv-basic",
@@ -153,5 +153,6 @@
       "category": "其他",
       "file": "data/other_question.md"
     }
-  ]
+  ],
+  "sentAt": 1797033608046
 }
