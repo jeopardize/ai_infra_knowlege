@@ -19,6 +19,9 @@
 Tilelang是一种面向AI算子（operator/kernel）开发的领域特定语言（DSL）及配套编译器。用 python 语法写程序，底层基于Apache TVM编译基础设施，最终生成可在NVidia，AMD，apple多个加速芯片上运行高性能kernel
 
 # 模型结构与组件
+目前模型每一层计算逻辑如{@fig:layer_proc}所示，RMSE是一个数值稳定器，ROPE是一个未知信息注入器
+![layer_proc](images/layer_proc.png){#fig:layer_proc}
+
 
 # 分布式并行、通信与推理优化
 
