@@ -21,7 +21,14 @@ Tilelang是一种面向AI算子（operator/kernel）开发的领域特定语言�
 # 模型结构与组件
 目前模型每一层计算逻辑如{@fig:layer_proc}所示，RMSE是一个数值稳定器，ROPE是一个未知信息注入器
 ![layer_proc](images/layer_proc.png){#fig:layer_proc}
+> RMSE 详见：
+> ROPE 详见：
 
+DSV4.1 的位置编码目前是1M, 但他是通过64K进过Yarn倍频（16倍）获得的
+> Yarn倍频：Yet another RoPE extension 是ROPE的上下文窗口扩展方法，它是jiangROPE中低频维度的频率除以s，等效把波长拉长s
+> **RoPE为什么需要扩展：**
+> 
+## DSA概述
 
 # 分布式并行、通信与推理优化
 

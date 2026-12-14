@@ -1,4 +1,6 @@
 # GLM 5.x
+## GLM 5.1 
+
 ## GLM 5.4
 > 相关论文：*Training-Free Looped Transformers* 发布于 2026-11
 > https://arxiv.org/pdf/2605.23872
