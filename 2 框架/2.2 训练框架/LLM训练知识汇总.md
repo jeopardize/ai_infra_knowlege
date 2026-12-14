@@ -9,6 +9,14 @@
 | Cube | Cube Unit | 矩阵计算单元 | 执行矩阵乘累加（MAC）,Matmul/GEMM/Conv等矩阵算子的计算主体 |
 | Scalar | Scalar Unit | 标量/控制单元 | 地址计算，循环控制，分支判断，事件同步，寄存器配置，参数传递 |
 
+![cache_hiarch](images/cache_hiarch.png)
+> GM 带宽约1.6-1.8TB/s; UB片上带宽约5.2TB/s
+> L2 Cache由硬件自动管理；UB是Vector计算的输入/输出区；L0A/L0B/L0C供Cube使用
+## 流水先架构与数据流向
+基本执行流程
+
+## TileLang调研
+Tilelang是一种面向AI算子（operator/kernel）开发的领域特定语言（DSL）及配套编译器。用 python 语法写程序，底层基于Apache TVM编译基础设施，最终生成可在NVidia，AMD，apple多个加速芯片上运行高性能kernel
 
 # 模型结构与组件
 
