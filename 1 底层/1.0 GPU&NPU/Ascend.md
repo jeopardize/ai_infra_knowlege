@@ -27,7 +27,8 @@ AI core片上存储单元和相应数据通路构成存储系统，AI Core采用
 ![transfer](images/transfer.png){#fig:transfer}
 
 ## 控制单元
-计算过程提供指令控制，负责AI Core运行
+计算过程提供指令控制，负责AI Core运行,主要组成部分为系统控制模块，指令缓存，标量指令处理队列，指令发射模块，矩阵运算队列，向量运算队列，存储转换队列，时间同步模块，如{@fig:AIcore_arch}所示
+- 系统控制模块：AI Core最小任务计算粒度
 
 
 # 超节点
